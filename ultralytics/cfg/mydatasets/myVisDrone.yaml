@@ -1,0 +1,20 @@
+# Train/val/test sets as 1) dir: path/to/imgs, 2) file: path/to/imgs.txt, or 3) list: [path/to/imgs1, path/to/imgs2, ..]
+#path: D:/profiles/ultralytics-8.1.0/datasets/VisDrone  # dataset root dir
+train: D:/profiles/ultralytics-8.1.0/datasets/VisDrone/VisDrone2019-DET-train/images  # train images (relative to 'path')  1450 images
+val: D:/profiles/ultralytics-8.1.0/datasets/VisDrone/VisDrone2019-DET-val/images  # val images (relative to 'path')  414 images
+test: D:/profiles/ultralytics-8.1.0/datasets/VisDrone/VisDrone2019-DET-test-dev/images  # test images (optional)  208 images
+
+# Classes
+names:
+  0: pedestrian
+  1: people
+  2: bicycle
+  3: car
+  4: van
+  5: truck
+  6: tricycle
+  7: awning-tricycle
+  8: bus
+  9: motor
+
+

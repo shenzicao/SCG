@@ -1,0 +1,52 @@
+# Ultralytics YOLO 🚀, AGPL-3.0 license
+# YOLOv8 object detection model with P2-P5 outputs. For Usage examples see https://docs.ultralytics.com/tasks/detect
+
+# Parameters
+nc: 45  # number of classes
+scales: # model compound scaling constants, i.e. 'model=yolov8n.yaml' will call yolov8.yaml with scale 'n'
+  # [depth, width, max_channels]
+#  n: [0.33, 0.25, 1024] #
+  s: [0.33, 0.50, 1024] # YOLOv8-C3Ghost-3-p2-p5++GhostConv+2 summary (fused): 276 layers, 2397479 parameters, 0 gradients, 28.4 GFLOPs  88.1
+  m: [0.67, 0.75,  768] #Speed: 0.2ms preprocess, 8.8ms inference, 0.0ms loss, 0.4ms postprocess per image   106
+  l: [1.00, 1.00,  512] #
+  x: [1.00, 1.25,  512] #
+
+# YOLOv8.0-ghost backbone
+backbone:
+  # [from, repeats, module, args]
+  - [-1, 1, Conv, [64, 3, 2]]  # 0-P1/2
+  - [-1, 1, GSConv, [128, 3, 2]]  # 1-P2/4
+  - [-1, 3, C3Ghost, [128, True]]                    #160x160x128
+  - [-1, 1, GSConv, [256, 3, 2]]  # 3-P3/8
+  - [-1, 6, C2f, [256, True]]                    #80x80x256
+  - [-1, 1, GSConv, [512, 3, 2]]  # 5-P4/16
+  - [-1, 6, C3Ghost, [512, True]]             #40x40x512
+  - [-1, 1, SPPF, [512, 5]]  # 7                  #40x40x1024
+
+# YOLOv8.0-ghost-p2 head
+head:
+  - [-1, 1, nn.Upsample, [None, 2, 'nearest']]
+  - [[-1, 4], 1, Concat, [1]]  # cat backbone P3
+  - [-1, 3, C3Ghost, [256]]  # 10                     80x80x256
+
+  - [-1, 1, nn.Upsample, [None, 2, 'nearest']]
+  - [[-1, 2], 1, Concat, [1]]  # cat backbone P2
+  - [-1, 3, C2f, [128]]  # 13                     160x160x128
+
+  - [-1, 1, GSConv, [128, 3, 2]]
+  - [[-1, 4, 10], 1, Concat, [1]]  # cat head P3
+  - [-1, 3, C3Ghost, [256]]  # 16              80x80x256
+
+  - [-1, 1, nn.Upsample, [None, 2, 'nearest']]
+  - [[-1, 2, 13], 1, Concat, [1]]  # cat backbone P2
+  - [-1, 3, C2f, [128]]  # 19 (P2/4-xsmall)        160x160x128
+
+  - [-1, 1, GSConv, [128, 3, 2]]
+  - [[-1, 4, 10, 16], 1, Concat, [1]]  # cat head P3
+  - [-1, 3, C3Ghost, [256]]  # 22 (P3/8-small)  80x80x256
+
+  - [-1, 1, GSConv, [256, 3, 2]]
+  - [[-1, 6], 1, Concat, [1]]  # cat head P4
+  - [-1, 3, C3Ghost, [512]]  # 25 (P4/16-medium) 40x40x512
+
+  - [[19, 22, 25], 1, Detect, [nc]]  # Detect(P2, P3, P4, P5)

@@ -1,0 +1,31 @@
+# Train/val/test sets as 1) dir: path/to/imgs, 2) file: path/to/imgs.txt, or 3) list: [path/to/imgs1, path/to/imgs2, ..]
+#path: D:/profiles/ultralytics-8.1.0/datasets/VisDrone  # dataset root dir
+train: D:/profiles/ultralytics-8.1.0/datasets/self_traffic-sign/traffic-sign-train/images  # train images (relative to 'path')  1450 images
+val: D:/profiles/ultralytics-8.1.0/datasets/self_traffic-sign/traffic-sign-val/images  # val images (relative to 'path')  414 images
+test: D:/profiles/ultralytics-8.1.0/datasets/self_traffic-sign/traffic-sign-test/images  # test images (optional)  208 images
+
+# Classes
+names:
+  0: Lnotice
+  1: RoadDA
+  2: Ntrucks
+  3: NHonking
+  4: Nparking
+  5: MotorOV
+  6: NonMVO
+  7: Ppassage
+  8: BusL
+  9: SL60
+  10: SL50
+  11: SL20
+  12: NonTTV
+  13: Pcrossing
+  14: WPedestrians
+  15: DRightSD
+  16: LT
+  17: UT
+  18: SRightT
+  19: SL30
+  20: LiftSL30
+  21: Construction
+
